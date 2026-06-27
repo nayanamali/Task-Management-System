@@ -13,9 +13,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.Training_system.security.JwtUtil;
+import com.example.demo.TaskManagement.controller.Login.LoginRequest;
+import com.example.demo.TaskManagement.controller.Login.LoginResponse;
 import com.example.demo.TaskManagement.entity.User;
 import com.example.demo.TaskManagement.repository.UserRepository;
+import com.example.demo.TaskManagement.security.JwtUtil;
 
 
 

@@ -1,5 +1,6 @@
 package com.example.demo.TaskManagement.dto;
 
+
 public class DashboardResponse {
 
     private long totalTasks;

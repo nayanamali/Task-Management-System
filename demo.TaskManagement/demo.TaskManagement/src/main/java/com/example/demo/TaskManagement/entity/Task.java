@@ -1,10 +1,9 @@
 package com.example.demo.TaskManagement.entity;
 
-import java.io.ObjectInputFilter.Status;
+
 import java.time.LocalDate;
 
 import jakarta.annotation.Generated;
-import jakarta.annotation.Priority;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;

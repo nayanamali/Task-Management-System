@@ -1,6 +1,7 @@
 package com.example.demo.TaskManagement.controller;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -36,7 +37,7 @@ public class TaskController {
 	}
 	
 	@GetMapping("/{id}")
-	public ResponseEntity<List<Task>> displayById(@PathVariable Integer id)
+	public ResponseEntity<Optional<Task>> displayById(@PathVariable Integer id)
 	{
 		return ResponseEntity.ok(taskservice.displayById(id));
 	}

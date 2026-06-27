@@ -3,6 +3,7 @@ package com.example.demo.TaskManagement.security;
 
 import java.io.IOException;
 import java.util.Collections;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -37,7 +38,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
         return path.startsWith("/auth")
                 || path.startsWith("/ws")
-                || path.startsWith("/topic")
+                || path.startsWith("/")
                 || path.startsWith("/app")
 
                 // ✅ STATIC FILES (CRITICAL FIX)
@@ -48,45 +49,42 @@ public class JwtFilter extends OncePerRequestFilter {
                 || path.startsWith("/uploads");
     }
     
+
     @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
                                     FilterChain filterChain)
             throws ServletException, IOException {
 
-        System.out.println("➡️ REQUEST: " + request.getRequestURI());
-
         try {
+
             String authHeader = request.getHeader("Authorization");
-            System.out.println("🔐 AUTH HEADER: " + authHeader);
 
             if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-            	System.out.println("ℹ️ No token (public request): " + request.getRequestURI());
                 filterChain.doFilter(request, response);
                 return;
             }
 
             String token = authHeader.substring(7);
-            System.out.println("🔑 TOKEN: " + token);
 
-            String email = jwtUtil.extractEmail(token);
-            System.out.println("📧 EMAIL: " + email);
+            String username = jwtUtil.extractEmail(token);
 
-            if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+            if (username != null &&
+                    SecurityContextHolder.getContext().getAuthentication() == null) {
 
-                User user = userRepository.findByEmailIgnoreCase(email);
-                System.out.println("👤 USER FOUND: " + (user != null));
-
+            	User user = userRepository.findByUsername(username);
+            	
                 if (user != null && jwtUtil.validateToken(token)) {
-
-                    String role = "ROLE_" + user.getRole().name().toUpperCase();
-                    System.out.println("🎭 ROLE GENERATED: " + role);
 
                     UsernamePasswordAuthenticationToken authToken =
                             new UsernamePasswordAuthenticationToken(
-                                    user.getEmail(),
+                                    user.getUsername(),
                                     null,
-                                    Collections.singletonList(new SimpleGrantedAuthority(role))
+                                    Collections.singletonList(
+                                            new SimpleGrantedAuthority(
+                                                    "ROLE_" + user.getRole().name()
+                                            )
+                                    )
                             );
 
                     authToken.setDetails(
@@ -94,16 +92,10 @@ public class JwtFilter extends OncePerRequestFilter {
                     );
 
                     SecurityContextHolder.getContext().setAuthentication(authToken);
-
-                    System.out.println("✅ AUTH SUCCESS: " +
-                            SecurityContextHolder.getContext().getAuthentication());
-                } else {
-                    System.out.println("❌ USER NULL OR TOKEN INVALID");
                 }
             }
 
         } catch (Exception e) {
-            System.out.println("❌ JWT ERROR: " + e.getMessage());
             SecurityContextHolder.clearContext();
         }
 

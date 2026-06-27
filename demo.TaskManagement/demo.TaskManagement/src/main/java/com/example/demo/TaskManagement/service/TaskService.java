@@ -6,11 +6,13 @@ import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
 
 import com.example.demo.TaskManagement.Exception.TaskNotFound;
 import com.example.demo.TaskManagement.entity.Task;
 import com.example.demo.TaskManagement.repository.TaskRepository;
 
+@Service
 public class TaskService {
 	
 	@Autowired

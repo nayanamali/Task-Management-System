@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Task Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Check whether user is logged in -->
+<script>
+
+const token = localStorage.getItem("token");
+
+if (!token) {
+    window.location.href = "login.html";
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>Task Management Dashboard</h1>
+
+        <button onclick="logout()">Logout</button>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card total">
+            <h3>Total Tasks</h3>
+            <h1 id="total">0</h1>
+        </div>
+
+        <div class="card pending">
+            <h3>Pending</h3>
+            <h1 id="pending">0</h1>
+        </div>
+
+        <div class="card progress">
+            <h3>In Progress</h3>
+            <h1 id="progress">0</h1>
+        </div>
+
+        <div class="card completed">
+            <h3>Completed</h3>
+            <h1 id="completed">0</h1>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

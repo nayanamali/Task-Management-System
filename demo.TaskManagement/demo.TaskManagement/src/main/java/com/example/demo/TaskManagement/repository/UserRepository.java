@@ -10,10 +10,10 @@ import com.example.demo.TaskManagement.entity.User;
 
 
 @Repository
-public interface UserRepository extends JpaRepository<Task,Integer> {
-	 Optional<Task> findByUsername(String username);
+public interface UserRepository extends JpaRepository<User,Integer> {
+	User findByUsername(String username);
+
 
 	User save(User user);
 
-	User findByEmailIgnoreCase(String email);
 }
