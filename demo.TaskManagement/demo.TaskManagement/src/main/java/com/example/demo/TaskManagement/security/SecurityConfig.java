@@ -68,8 +68,8 @@ public class SecurityConfig {
                 .requestMatchers("/ws/**", "/ws", "/topic/**", "/app/**").permitAll()
 
                 // 🔥 IMPORTANT: do NOT over-restrict endpoints here
-                .requestMatchers("/admin/**").authenticated()
-                .requestMatchers("/trainer/**").authenticated()
+                .requestMatchers("/dashoard/**").authenticated()
+                .requestMatchers("/Task/**").authenticated()
 
                 .anyRequest().authenticated()
             )
